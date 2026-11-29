@@ -1,16 +1,15 @@
-
 {
   "id": "./",
   "name": "Taberna La Contraria",
   "short_name": "La Contraria",
   "description": "Taberna La Contraria en Santa Bárbara, Toledo. Tapas caseras y cocina tradicional.",
+  "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FAF6EF",
   "theme_color": "#A8452E",
-  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./icons/icon-192.png",
