@@ -7,7 +7,7 @@
   <meta name="description" content="Taberna La Contraria en Santa Bárbara, Toledo. Tapas caseras, raciones y cocina tradicional.">
   <title>Taberna La Contraria | Tapas caseras en Toledo</title>
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍺%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%237a3e22'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3ET%3C/text%3E%3C/svg%3E">
 
   <style>
     :root {
@@ -152,7 +152,7 @@
       padding: 100px 0 94px;
       background:
         linear-gradient(90deg, rgba(42, 25, 19, .82), rgba(75, 35, 24, .58)),
-        url("https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191139.jpg") center 52% / cover no-repeat,
+        url("https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191226.jpg") center 52% / cover no-repeat,
         var(--rojo-oscuro);
       color: #fff;
       text-align: center;
@@ -222,6 +222,28 @@
       margin-bottom: 10px;
       color: var(--rojo);
       font-size: 1.35rem;
+    }
+
+    .tarjeta-estacion {
+      overflow: hidden;
+      padding-top: 0;
+    }
+
+    .imagen-estacion {
+      display: block;
+      width: calc(100% + 50px);
+      max-width: none;
+      height: 155px;
+      margin: 0 -25px 20px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 560px) {
+      .imagen-estacion {
+        width: calc(100% + 44px);
+        margin-right: -22px;
+        margin-left: -22px;
+      }
     }
 
     .tarjeta p:last-child, .tarjeta ul:last-child { margin-bottom: 0; }
@@ -442,7 +464,7 @@
         <p class="portada-frase">Tapas caseras de toda la vida, junto a la estación</p>
 
         <div class="portada-botones">
-          <a class="boton" href="tel:[TELÉFONO]">☎ Llamar</a>
+          <a class="boton" href="tel:[TELÉFONO]">Llamar</a>
           <a class="boton boton-secundario" href="https://wa.me/[TELÉFONO]" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
         </div>
 
@@ -459,19 +481,25 @@
 
         <div class="rejilla-motivos">
           <article class="tarjeta">
-            <span class="emoji" aria-hidden="true">🍳</span>
+            
             <h3>Cocina casera</h3>
             <p>Cocina casera y producto de calidad, preparado con cariño.</p>
           </article>
 
           <article class="tarjeta">
-            <span class="emoji" aria-hidden="true">🍺</span>
+            
             <h3>El aperitivo de siempre</h3>
             <p>Cerveza fría y tapa con la bebida para disfrutar sin prisas.</p>
           </article>
 
-          <article class="tarjeta">
-            <span class="emoji" aria-hidden="true">🚆</span>
+          <article class="tarjeta tarjeta-estacion">
+            <img
+              class="imagen-estacion"
+              src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/305ed6e9eef376a59491eb6fe7215057efe9afce/5d087f0b-9749-4b47-8006-e1cc1d56dac6.jpeg"
+              alt="Fotografía de la taberna"
+              loading="lazy"
+            >
+            
             <h3>Al lado de la estación</h3>
             <p>A pocos minutos de la estación de tren de Toledo.</p>
           </article>
@@ -568,11 +596,6 @@
           <figure class="foto-galeria">
             <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191400.jpg" alt="Imagen del establecimiento" loading="lazy">
             <figcaption>Ven a visitarnos</figcaption>
-          </figure>
-
-          <figure class="foto-galeria">
-            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/305ed6e9eef376a59491eb6fe7215057efe9afce/5d087f0b-9749-4b47-8006-e1cc1d56dac6.jpeg" alt="Fotografía de una especialidad de la casa" loading="lazy">
-            <figcaption>Especialidades de la casa</figcaption>
           </figure>
 
           <figure class="foto-galeria">
@@ -674,7 +697,7 @@
             <p>Estaremos encantados de atenderte.</p>
 
             <div class="botones-contacto">
-              <a class="boton" href="tel:[TELÉFONO]">☎ Llamar</a>
+              <a class="boton" href="tel:[TELÉFONO]">Llamar</a>
               <a class="boton" href="https://wa.me/[TELÉFONO]" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
             </div>
           </aside>
