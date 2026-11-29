@@ -6,6 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#A8452E">
   <meta name="description" content="Taberna La Contraria en Santa Bárbara, Toledo. Tapas caseras, raciones y cocina tradicional.">
+
+  <!-- Conexión con el manifest.json del mismo repositorio -->
+  <link rel="manifest" href="./manifest.json">
+
   <title>Taberna La Contraria | Tapas caseras en Toledo</title>
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%237a3e22'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3ET%3C/text%3E%3C/svg%3E">
@@ -45,7 +49,6 @@
 
     h1, h2, h3, p { margin-top: 0; }
     a { color: inherit; }
-    button, input, textarea { font: inherit; }
 
     .contenedor {
       width: min(100% - 36px, var(--ancho));
@@ -115,7 +118,6 @@
       min-height: 46px;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       padding: 11px 20px;
       border: 0;
       border-radius: 999px;
@@ -139,7 +141,9 @@
       background: transparent;
     }
 
-    .boton-secundario:hover { background: rgba(255, 255, 255, .14); }
+    .boton-secundario:hover {
+      background: rgba(255, 255, 255, .14);
+    }
 
     .portada {
       position: relative;
@@ -199,7 +203,9 @@
       font-size: .95rem;
     }
 
-    .rejilla-motivos, .rejilla-carta, .rejilla-opiniones {
+    .rejilla-motivos,
+    .rejilla-carta,
+    .rejilla-opiniones {
       display: grid;
       gap: 20px;
     }
@@ -223,7 +229,9 @@
     }
 
     .tarjeta p:last-child,
-    .tarjeta ul:last-child { margin-bottom: 0; }
+    .tarjeta ul:last-child {
+      margin-bottom: 0;
+    }
 
     .rejilla-carta {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -382,7 +390,9 @@
       .navegacion a { font-size: .86rem; }
 
       .rejilla-motivos,
-      .rejilla-opiniones { grid-template-columns: 1fr; }
+      .rejilla-opiniones {
+        grid-template-columns: 1fr;
+      }
 
       .llegar-grid { grid-template-columns: 1fr; }
       .portada { min-height: 500px; }
