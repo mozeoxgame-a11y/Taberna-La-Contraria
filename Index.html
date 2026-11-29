@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#A8452E">
   <title>Taberna La Contraria | Tapas caseras en Toledo</title>
+
   <link
     rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍺%3C/text%3E%3C/svg%3E"
   >
 
   <style>
-    /* Estilos generales y colores de la taberna */
+    /* Estilos generales y paleta de colores */
     :root {
       --rojo: #A8452E;
       --rojo-oscuro: #873722;
@@ -95,7 +96,7 @@
       color: var(--texto-suave);
     }
 
-    /* Barra de navegación fija */
+    /* Barra superior fija */
     .barra {
       position: sticky;
       z-index: 10;
@@ -117,6 +118,7 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: 1.2rem;
       font-weight: bold;
+      text-decoration: none;
     }
 
     .navegacion {
@@ -172,7 +174,7 @@
       display: none;
     }
 
-    /* Portada */
+    /* Sección de portada */
     .portada {
       position: relative;
       overflow: hidden;
@@ -286,7 +288,7 @@
       font-style: italic;
     }
 
-    /* Galería de marcadores para futuras fotografías */
+    /* Marcadores de la galería */
     .rejilla-galeria {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -338,7 +340,7 @@
       text-align: center;
     }
 
-    /* Dirección, horario y mapa */
+    /* Cómo llegar */
     .llegar-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -380,7 +382,7 @@
       font-size: 1.25rem;
     }
 
-    /* Formulario y datos de contacto */
+    /* Formulario de contacto */
     .contacto-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -422,6 +424,17 @@
     .formulario textarea {
       min-height: 130px;
       resize: vertical;
+    }
+
+    .mensaje-formulario {
+      display: none;
+      margin: 18px 0 0;
+      color: var(--rojo);
+      font-weight: bold;
+    }
+
+    .mensaje-formulario.visible {
+      display: block;
     }
 
     .botones-contacto {
@@ -468,7 +481,7 @@
       text-align: right;
     }
 
-    /* Ajustes para móvil y tablet */
+    /* Adaptaciones para móvil y tablet */
     @media (max-width: 760px) {
       .seccion {
         padding: 60px 0;
@@ -530,7 +543,7 @@
       }
 
       .rejilla-carta {
-        grid-template-columns: 1fr;
+        grid-columns: 1fr;
       }
 
       .rejilla-galeria {
@@ -560,7 +573,6 @@
       }
     }
 
-    /* Respeta las preferencias de movimiento reducido */
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -614,7 +626,7 @@
       </div>
     </section>
 
-    <!-- Motivos para visitar la taberna -->
+    <!-- Por qué te va a gustar -->
     <section class="seccion" aria-labelledby="titulo-motivos">
       <div class="contenedor">
         <div class="encabezado-seccion">
@@ -644,7 +656,7 @@
       </div>
     </section>
 
-    <!-- Carta organizada por categorías -->
+    <!-- Nuestra carta -->
     <section class="seccion seccion-fondo" id="carta" aria-labelledby="titulo-carta">
       <div class="contenedor">
         <div class="encabezado-seccion">
@@ -657,7 +669,7 @@
             <h3>Tapas y raciones</h3>
             <ul>
               <li>Tortilla de patatas</li>
-              <li>Carcamusas: guiso de magro de cerdo con tomate y guisantes</li>
+              <li>Carcamusas (guiso de magro de cerdo con tomate y guisantes)</li>
               <li>Croquetas de jamón</li>
               <li>Ensaladilla</li>
               <li>Chipirones</li>
@@ -698,7 +710,7 @@
       </div>
     </section>
 
-    <!-- Galería con espacios para fotografías reales -->
+    <!-- Galería de marcadores -->
     <section class="seccion" aria-labelledby="titulo-galeria">
       <div class="contenedor">
         <div class="encabezado-seccion">
@@ -749,7 +761,7 @@
       </div>
     </section>
 
-    <!-- Dirección, horario y acceso al mapa -->
+    <!-- Cómo llegar -->
     <section class="seccion" id="como-llegar" aria-labelledby="titulo-llegar">
       <div class="contenedor llegar-grid">
         <div class="llegar-texto">
@@ -758,6 +770,7 @@
           <p>Paseo de la Rosa 56, 45006 Toledo<br>Barrio de Santa Bárbara</p>
           <p>A pocos minutos de la estación de tren de Toledo.</p>
           <p><strong>Horario:</strong> [HORARIO A CONFIRMAR]</p>
+
           <a
             class="boton"
             href="https://www.google.com/maps/search/?api=1&amp;query=Paseo%20de%20la%20Rosa%2056%2C%2045006%20Toledo"
@@ -775,7 +788,7 @@
       </div>
     </section>
 
-    <!-- Formulario y opciones de contacto -->
+    <!-- Formulario de contacto -->
     <section class="seccion seccion-fondo" id="contacto" aria-labelledby="titulo-contacto">
       <div class="contenedor">
         <div class="encabezado-seccion">
@@ -784,22 +797,41 @@
         </div>
 
         <div class="contacto-grid">
-          <form class="formulario" action="[URL_DEL_FORMULARIO]" method="post">
+          <form class="formulario" id="formulario-contacto">
             <label for="nombre">Nombre</label>
-            <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+            <input
+              id="nombre"
+              name="nombre"
+              type="text"
+              autocomplete="name"
+              required
+            >
 
             <label for="telefono">Teléfono</label>
-            <input id="telefono" name="telefono" type="tel" autocomplete="tel">
+            <input
+              id="telefono"
+              name="telefono"
+              type="tel"
+              autocomplete="tel"
+            >
 
             <label for="mensaje">Mensaje</label>
-            <textarea id="mensaje" name="mensaje" required></textarea>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              required
+            ></textarea>
 
             <button class="boton" type="submit">Enviar consulta</button>
+            <p class="mensaje-formulario" id="mensaje-formulario" role="status">
+              Consulta preparada. Cuando esté configurado el teléfono, podrás enviarla por WhatsApp.
+            </p>
           </form>
 
           <aside class="tarjeta-contacto">
             <h3>También puedes llamarnos</h3>
             <p>Estaremos encantados de atenderte.</p>
+
             <div class="botones-contacto">
               <a class="boton" href="tel:[TELÉFONO]">☎ Llamar</a>
               <a
@@ -822,8 +854,24 @@
         <p class="pie-nombre">Taberna La Contraria</p>
         <p>Paseo de la Rosa 56, 45006 Toledo</p>
       </div>
-      <p class="aviso">Propuesta de diseño de ejemplo, no es la web oficial de Taberna La Contraria</p>
+
+      <p class="aviso">
+        Propuesta de diseño de ejemplo, no es la web oficial de Taberna La Contraria
+      </p>
     </div>
   </footer>
+
+  <script>
+    // Evita un 404 porque no hay un servidor o URL de formulario configurado.
+    // Los campos siguen conservando los marcadores [TELÉFONO] y [URL_DEL_FORMULARIO].
+    document
+      .getElementById("formulario-contacto")
+      .addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        document
+          .getElementById("mensaje-formulario")
+          .classList.add("visible");
+      });
+  </script>
 </body>
 </html>
