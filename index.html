@@ -150,10 +150,7 @@
       overflow: hidden;
       align-items: center;
       padding: 100px 0 94px;
-      background:
-        linear-gradient(90deg, rgba(42, 25, 19, .82), rgba(75, 35, 24, .58)),
-        url("https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191226.jpg") center 52% / cover no-repeat,
-        var(--rojo-oscuro);
+      background: linear-gradient(90deg, rgba(42, 25, 19, .82), rgba(75, 35, 24, .58)), var(--rojo-oscuro);
       color: #fff;
       text-align: center;
     }
@@ -224,28 +221,6 @@
       font-size: 1.35rem;
     }
 
-    .tarjeta-estacion {
-      overflow: hidden;
-      padding-top: 0;
-    }
-
-    .imagen-estacion {
-      display: block;
-      width: calc(100% + 50px);
-      max-width: none;
-      height: 155px;
-      margin: 0 -25px 20px;
-      object-fit: cover;
-    }
-
-    @media (max-width: 560px) {
-      .imagen-estacion {
-        width: calc(100% + 44px);
-        margin-right: -22px;
-        margin-left: -22px;
-      }
-    }
-
     .tarjeta p:last-child, .tarjeta ul:last-child { margin-bottom: 0; }
     .emoji { display: block; margin-bottom: 14px; font-size: 2rem; }
     .rejilla-carta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -258,46 +233,6 @@
       color: var(--texto-suave);
       font-size: .92rem;
       font-style: italic;
-    }
-
-    /* Galería fotográfica */
-    .rejilla-galeria {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .foto-galeria {
-      position: relative;
-      overflow: hidden;
-      min-height: 230px;
-      margin: 0;
-      border-radius: var(--radio);
-      background: #d7c7b5;
-      box-shadow: var(--sombra);
-    }
-
-    .foto-galeria img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-height: 230px;
-      object-fit: cover;
-      transition: transform .35s ease;
-    }
-
-    .foto-galeria:hover img { transform: scale(1.045); }
-
-    .foto-galeria figcaption {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      padding: 34px 14px 13px;
-      background: linear-gradient(transparent, rgba(25, 18, 15, .78));
-      color: #fff;
-      font-weight: bold;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
     }
 
     /* Opiniones */
@@ -446,7 +381,6 @@
 
       <nav class="navegacion" aria-label="Navegación principal">
         <a href="#carta">Carta</a>
-        <a href="#galeria">Galería</a>
         <a href="#opiniones">Opiniones</a>
         <a href="#como-llegar">Cómo llegar</a>
         <a href="#contacto">Contacto</a>
@@ -493,13 +427,6 @@
           </article>
 
           <article class="tarjeta tarjeta-estacion">
-            <img
-              class="imagen-estacion"
-              src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/305ed6e9eef376a59491eb6fe7215057efe9afce/5d087f0b-9749-4b47-8006-e1cc1d56dac6.jpeg"
-              alt="Fotografía de la taberna"
-              loading="lazy"
-            >
-            
             <h3>Al lado de la estación</h3>
             <p>A pocos minutos de la estación de tren de Toledo.</p>
           </article>
@@ -556,62 +483,6 @@
             <p>Una parada rica para empezar el día, hacer una pausa o tomar algo a cualquier hora.</p>
             <p class="consulta-barra">Consulta en barra</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="seccion" id="galeria" aria-labelledby="titulo-galeria">
-      <div class="contenedor">
-        <div class="encabezado-seccion">
-          <h2 id="titulo-galeria">Un vistazo al local</h2>
-          <p>Descubre algunas imágenes de la taberna y de sus especialidades.</p>
-        </div>
-
-        <div class="rejilla-galeria">
-          <figure class="foto-galeria">
-            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191139.jpg" alt="Fotografía de Taberna La Contraria" loading="lazy">
-            <figcaption>La taberna</figcaption>
-          </figure>
-
-          <figure class="foto-galeria">
-            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191226.jpg" alt="Imagen del local" loading="lazy">
-            <figcaption>Nuestro ambiente</figcaption>
-          </figure>
-
-          <figure class="foto-galeria">
-            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191246.jpg" alt="Fotografía de la taberna" loading="lazy">
-            <figcaption>Un rincón de la casa</figcaption>
-          </figure>
-
-          <figure class="foto-galeria">
-            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191300.jpg" alt="Imagen de Taberna La Contraria" loading="lazy">
-            <figcaption>Detalles del local</figcaption>
-          </figure>
-
-          <figure class="foto-galeria">
-            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191335.jpg" alt="Fotografía de la taberna" loading="lazy">
-            <figcaption>La Contraria</figcaption>
-          </figure>
-
-          <figure class="foto-galeria">
-            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191400.jpg" alt="Imagen del establecimiento" loading="lazy">
-            <figcaption>Ven a visitarnos</figcaption>
-          </figure>
-
-          <figure class="foto-galeria">
-            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/305ed6e9eef376a59491eb6fe7215057efe9afce/sartencilla-de-gulas.jpg" alt="Sartencilla de gulas" loading="lazy">
-            <figcaption>Sartencilla de gulas</figcaption>
-          </figure>
-
-          <figure class="foto-galeria">
-            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/305ed6e9eef376a59491eb6fe7215057efe9afce/so-good.jpg" alt="Fotografía de comida de la taberna" loading="lazy">
-            <figcaption>Platos para disfrutar</figcaption>
-          </figure>
-
-          <figure class="foto-galeria">
-            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/305ed6e9eef376a59491eb6fe7215057efe9afce/unnamed.webp" alt="Otra imagen de la taberna" loading="lazy">
-            <figcaption>Nuestras tapas</figcaption>
-          </figure>
         </div>
       </div>
     </section>
