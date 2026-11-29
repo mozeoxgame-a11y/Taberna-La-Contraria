@@ -4,15 +4,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="theme-color" content="#A8452E">
   <meta name="description" content="Taberna La Contraria en Santa Bárbara, Toledo. Tapas caseras, raciones y cocina tradicional.">
 
-  <!-- Conexión con el manifest.json del mismo repositorio -->
+  <meta name="application-name" content="Taberna La Contraria">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="La Contraria">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Conexión con el manifest -->
   <link rel="manifest" href="./manifest.json">
 
-  <title>Taberna La Contraria | Tapas caseras en Toledo</title>
+  <!-- Iconos de la aplicación -->
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%237a3e22'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3ET%3C/text%3E%3C/svg%3E">
+  <title>Taberna La Contraria | Tapas caseras en Toledo</title>
 
   <style>
     :root {
@@ -27,7 +35,9 @@
       --ancho: 1120px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html {
       scroll-behavior: smooth;
@@ -47,16 +57,26 @@
       line-height: 1.2;
     }
 
-    h1, h2, h3, p { margin-top: 0; }
-    a { color: inherit; }
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    a {
+      color: inherit;
+    }
 
     .contenedor {
       width: min(100% - 36px, var(--ancho));
       margin-inline: auto;
     }
 
-    .seccion { padding: 76px 0; }
-    .seccion-fondo { background: var(--beige); }
+    .seccion {
+      padding: 76px 0;
+    }
+
+    .seccion-fondo {
+      background: var(--beige);
+    }
 
     .encabezado-seccion {
       max-width: 680px;
@@ -111,7 +131,9 @@
       text-decoration: none;
     }
 
-    .navegacion a:hover { color: var(--rojo); }
+    .navegacion a:hover {
+      color: var(--rojo);
+    }
 
     .boton {
       display: inline-flex;
@@ -237,9 +259,17 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .tarjeta-carta { padding: 26px; }
-    .tarjeta-carta ul { padding-left: 20px; }
-    .tarjeta-carta li { margin: 7px 0; }
+    .tarjeta-carta {
+      padding: 26px;
+    }
+
+    .tarjeta-carta ul {
+      padding-left: 20px;
+    }
+
+    .tarjeta-carta li {
+      margin: 7px 0;
+    }
 
     .consulta-barra {
       margin-top: 18px;
@@ -285,7 +315,9 @@
       font-size: clamp(2rem, 5vw, 2.8rem);
     }
 
-    .llegar-texto p { margin-bottom: 12px; }
+    .llegar-texto p {
+      margin-bottom: 12px;
+    }
 
     .mapa-decorativo {
       position: relative;
@@ -385,17 +417,30 @@
     }
 
     @media (max-width: 760px) {
-      .seccion { padding: 60px 0; }
-      .navegacion { gap: 14px; }
-      .navegacion a { font-size: .86rem; }
+      .seccion {
+        padding: 60px 0;
+      }
+
+      .navegacion {
+        gap: 14px;
+      }
+
+      .navegacion a {
+        font-size: .86rem;
+      }
 
       .rejilla-motivos,
       .rejilla-opiniones {
         grid-template-columns: 1fr;
       }
 
-      .llegar-grid { grid-template-columns: 1fr; }
-      .portada { min-height: 500px; }
+      .llegar-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portada {
+        min-height: 500px;
+      }
     }
 
     @media (max-width: 560px) {
@@ -403,9 +448,17 @@
         width: min(100% - 28px, var(--ancho));
       }
 
-      .barra-interior { min-height: 66px; }
-      .marca { font-size: 1.05rem; }
-      .navegacion { display: none; }
+      .barra-interior {
+        min-height: 66px;
+      }
+
+      .marca {
+        font-size: 1.05rem;
+      }
+
+      .navegacion {
+        display: none;
+      }
 
       .portada {
         min-height: 480px;
@@ -417,23 +470,33 @@
         align-items: stretch;
       }
 
-      .rejilla-carta { grid-template-columns: 1fr; }
+      .rejilla-carta {
+        grid-template-columns: 1fr;
+      }
 
       .tarjeta-carta,
-      .tarjeta { padding: 22px; }
+      .tarjeta {
+        padding: 22px;
+      }
 
       .pie-interior {
         align-items: flex-start;
         flex-direction: column;
       }
 
-      .aviso { text-align: left; }
+      .aviso {
+        text-align: left;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
+      html {
+        scroll-behavior: auto;
+      }
 
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         transition-duration: .01ms !important;
       }
     }
@@ -456,7 +519,9 @@
   <main>
     <section class="portada" id="inicio">
       <div class="contenedor portada-contenido">
-        <span class="portada-etiqueta">Taberna de barrio · Santa Bárbara</span>
+        <span class="portada-etiqueta">
+          Taberna de barrio · Santa Bárbara
+        </span>
 
         <h1>Taberna La Contraria</h1>
 
@@ -465,7 +530,9 @@
         </p>
 
         <div class="portada-botones">
-          <a class="boton" href="tel:[TELÉFONO]">Llamar</a>
+          <a class="boton" href="tel:[TELÉFONO]">
+            Llamar
+          </a>
 
           <a class="boton boton-secundario"
              href="https://wa.me/[TELÉFONO]"
@@ -508,7 +575,7 @@
             </p>
           </article>
 
-          <article class="tarjeta tarjeta-estacion">
+          <article class="tarjeta">
             <h3>Al lado de la estación</h3>
             <p>
               A pocos minutos de la estación de tren de Toledo.
@@ -592,7 +659,9 @@
 
         <div class="rejilla-opiniones">
           <article class="tarjeta">
-            <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
+            <div class="estrellas" aria-label="5 de 5 estrellas">
+              ★★★★★
+            </div>
             <p>
               “Lugar especial, con buena comida y vistas a la
               estación de tren. Repetiremos sin duda.”
@@ -601,7 +670,9 @@
           </article>
 
           <article class="tarjeta">
-            <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
+            <div class="estrellas" aria-label="5 de 5 estrellas">
+              ★★★★★
+            </div>
             <p>
               “Toda la comida estaba buenísima,
               se nota la buena calidad del producto.”
@@ -610,7 +681,9 @@
           </article>
 
           <article class="tarjeta">
-            <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
+            <div class="estrellas" aria-label="5 de 5 estrellas">
+              ★★★★★
+            </div>
             <p>
               “Comida excelente, preparada con cariño
               y en un entorno hospitalario y acogedor.”
@@ -643,7 +716,9 @@
             A pocos minutos de la estación de tren de Toledo.
           </p>
 
-          <p><strong>Horario:</strong> [HORARIO A CONFIRMAR]</p>
+          <p>
+            <strong>Horario:</strong> [HORARIO A CONFIRMAR]
+          </p>
 
           <a class="boton"
              href="https://www.google.com/maps/search/?api=1&amp;query=Paseo%20de%20la%20Rosa%2056%2C%2045006%20Toledo"
