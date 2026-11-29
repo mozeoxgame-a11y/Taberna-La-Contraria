@@ -732,8 +732,13 @@
 
   <script>
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      window.addEventListener("load", async () => {
+        try {
+          await navigator.serviceWorker.register("./sw.js");
+          console.log("Service worker registrado correctamente.");
+        } catch (error) {
+          console.error("No se pudo registrar el service worker:", error);
+        }
       });
     }
   </script>
