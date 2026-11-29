@@ -1,9 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#A8452E">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="La Contraria">
+  <meta name="application-name" content="Taberna La Contraria">
   <meta name="description" content="Taberna La Contraria en Santa Bárbara, Toledo. Tapas caseras, raciones y cocina tradicional.">
   <title>Taberna La Contraria | Tapas caseras en Toledo</title>
 
@@ -71,7 +78,6 @@
       color: var(--texto-suave);
     }
 
-    /* Navegación */
     .barra {
       position: sticky;
       z-index: 20;
@@ -142,7 +148,16 @@
     .boton-secundario:hover { background: rgba(255, 255, 255, .14); }
     .llamar-movil { display: none; }
 
-    /* Portada con fotografía */
+    .boton-instalar {
+      display: none;
+      min-height: 40px;
+      padding: 8px 15px;
+      font-size: .88rem;
+    }
+
+    .boton-instalar[hidden] { display: none !important; }
+    .boton-instalar:not([hidden]) { display: inline-flex; }
+
     .portada {
       position: relative;
       display: grid;
@@ -201,7 +216,6 @@
       font-size: .95rem;
     }
 
-    /* Tarjetas */
     .rejilla-motivos, .rejilla-carta, .rejilla-opiniones {
       display: grid;
       gap: 20px;
@@ -236,13 +250,11 @@
       font-style: italic;
     }
 
-    /* Opiniones */
     .rejilla-opiniones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .estrellas { margin-bottom: 14px; color: #C78320; letter-spacing: 3px; font-size: 1.2rem; }
     .firma { margin-top: 18px; color: var(--texto-suave); font-size: .9rem; }
     .nota-opiniones { margin: 22px 0 0; color: var(--texto-suave); font-size: .88rem; text-align: center; }
 
-    /* Cómo llegar */
     .llegar-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -289,6 +301,7 @@
     .mapa-decorativo::after { right: -95px; bottom: -120px; width: 260px; height: 260px; }
 
     .mapa-contenido { position: relative; z-index: 1; }
+
     .mapa-linea {
       display: block;
       width: 54px;
@@ -297,15 +310,16 @@
       border-radius: 5px;
       background: #ffe0bd;
     }
+
     .mapa-contenido p {
       margin: 0 0 8px;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.5rem, 3vw, 2rem);
       font-weight: bold;
     }
+
     .mapa-contenido small { color: #fff1e5; font-size: .98rem; }
 
-    /* Pie */
     .pie { padding: 34px 0; background: var(--hierro); color: #fff; }
 
     .pie-interior {
@@ -340,7 +354,6 @@
       .barra-interior { min-height: 66px; }
       .marca { font-size: 1.05rem; }
       .navegacion { display: none; }
-      .llamar-movil { display: inline-flex; min-height: 40px; padding: 8px 16px; }
       .portada { min-height: 480px; padding: 78px 0 72px; }
       .portada-botones { flex-direction: column; align-items: stretch; }
       .rejilla-carta { grid-template-columns: 1fr; }
@@ -366,6 +379,10 @@
         <a href="#opiniones">Opiniones</a>
         <a href="#como-llegar">Cómo llegar</a>
       </nav>
+
+      <button class="boton boton-instalar" id="instalar-app" type="button" hidden>
+        Instalar aplicación
+      </button>
     </div>
   </header>
 
@@ -394,13 +411,11 @@
 
         <div class="rejilla-motivos">
           <article class="tarjeta">
-            
             <h3>Cocina casera</h3>
             <p>Cocina casera y producto de calidad, preparado con cariño.</p>
           </article>
 
           <article class="tarjeta">
-            
             <h3>El aperitivo de siempre</h3>
             <p>Cerveza fría y tapa con la bebida para disfrutar sin prisas.</p>
           </article>
@@ -518,8 +533,7 @@
         </div>
       </div>
     </section>
-
-    </main>
+  </main>
 
   <footer class="pie">
     <div class="contenedor pie-interior">
@@ -531,5 +545,39 @@
       <p class="aviso">Propuesta de diseño de ejemplo, no es la web oficial de Taberna La Contraria</p>
     </div>
   </footer>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((error) => {
+          console.error("No se pudo registrar el modo instalable:", error);
+        });
+      });
+    }
+
+    let eventoInstalacion = null;
+    const botonInstalar = document.getElementById("instalar-app");
+
+    window.addEventListener("beforeinstallprompt", (evento) => {
+      evento.preventDefault();
+      eventoInstalacion = evento;
+      if (botonInstalar) botonInstalar.hidden = false;
+    });
+
+    if (botonInstalar) {
+      botonInstalar.addEventListener("click", async () => {
+        if (!eventoInstalacion) return;
+        eventoInstalacion.prompt();
+        await eventoInstalacion.userChoice;
+        eventoInstalacion = null;
+        botonInstalar.hidden = true;
+      });
+    }
+
+    window.addEventListener("appinstalled", () => {
+      if (botonInstalar) botonInstalar.hidden = true;
+      eventoInstalacion = null;
+    });
+  </script>
 </body>
 </html>
