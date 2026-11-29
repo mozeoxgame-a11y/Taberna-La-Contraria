@@ -150,7 +150,9 @@
       overflow: hidden;
       align-items: center;
       padding: 100px 0 94px;
-      background: linear-gradient(90deg, rgba(42, 25, 19, .82), rgba(75, 35, 24, .58)), var(--rojo-oscuro);
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(226, 132, 67, .42), transparent 34%),
+        linear-gradient(135deg, #9d4029 0%, #b95432 54%, #873722 100%);
       color: #fff;
       text-align: center;
     }
@@ -222,7 +224,6 @@
     }
 
     .tarjeta p:last-child, .tarjeta ul:last-child { margin-bottom: 0; }
-    .emoji { display: block; margin-bottom: 14px; font-size: 2rem; }
     .rejilla-carta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tarjeta-carta { padding: 26px; }
     .tarjeta-carta ul { padding-left: 20px; }
@@ -258,66 +259,51 @@
     .llegar-texto p { margin-bottom: 12px; }
 
     .mapa-decorativo {
+      position: relative;
       display: grid;
-      min-height: 270px;
+      min-height: 300px;
+      overflow: hidden;
       place-items: center;
-      padding: 24px;
+      padding: 30px;
+      border: 1px solid rgba(135, 55, 34, .12);
       border-radius: var(--radio);
       background:
-        linear-gradient(135deg, rgba(43, 38, 35, .7), rgba(168, 69, 46, .72)),
-        var(--beige);
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,.18), transparent 28%),
+        linear-gradient(145deg, #d97843, #b94f30 68%, #963d28);
       color: #fff;
       text-align: center;
-      box-shadow: var(--sombra);
+      box-shadow: 0 18px 38px rgba(135, 55, 34, .2);
     }
 
-    .mapa-decorativo span { font-size: 2.6rem; }
-    .mapa-decorativo p { margin: 8px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; }
-
-    /* Contacto */
-    .contacto-grid {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 28px;
-      align-items: start;
+    .mapa-decorativo::before,
+    .mapa-decorativo::after {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%;
+      content: "";
     }
 
-    .formulario, .tarjeta-contacto {
-      padding: 28px;
-      border-radius: var(--radio);
-      background: var(--blanco);
-      box-shadow: var(--sombra);
+    .mapa-decorativo::before { top: -105px; left: -65px; }
+    .mapa-decorativo::after { right: -95px; bottom: -120px; width: 260px; height: 260px; }
+
+    .mapa-contenido { position: relative; z-index: 1; }
+    .mapa-linea {
+      display: block;
+      width: 54px;
+      height: 4px;
+      margin: 0 auto 20px;
+      border-radius: 5px;
+      background: #ffe0bd;
     }
-
-    .formulario label { display: block; margin: 0 0 7px; font-weight: bold; }
-
-    .formulario input, .formulario textarea {
-      width: 100%;
-      margin-bottom: 17px;
-      padding: 12px 14px;
-      border: 1px solid #cfc5b8;
-      border-radius: 10px;
-      background: #fff;
-      color: var(--hierro);
-    }
-
-    .formulario input:focus, .formulario textarea:focus {
-      outline: 3px solid rgba(168, 69, 46, .2);
-      border-color: var(--rojo);
-    }
-
-    .formulario textarea { min-height: 130px; resize: vertical; }
-
-    .mensaje-formulario {
-      display: none;
-      margin: 18px 0 0;
-      color: var(--rojo);
+    .mapa-contenido p {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
       font-weight: bold;
     }
-
-    .mensaje-formulario.visible { display: block; }
-    .botones-contacto { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
-    .tarjeta-contacto h3 { color: var(--rojo); }
+    .mapa-contenido small { color: #fff1e5; font-size: .98rem; }
 
     /* Pie */
     .pie { padding: 34px 0; background: var(--hierro); color: #fff; }
@@ -345,8 +331,7 @@
       .navegacion { gap: 14px; }
       .navegacion a { font-size: .86rem; }
       .rejilla-motivos, .rejilla-opiniones { grid-template-columns: 1fr; }
-      .rejilla-galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .llegar-grid, .contacto-grid { grid-template-columns: 1fr; }
+      .llegar-grid { grid-template-columns: 1fr; }
       .portada { min-height: 500px; }
     }
 
@@ -359,10 +344,7 @@
       .portada { min-height: 480px; padding: 78px 0 72px; }
       .portada-botones { flex-direction: column; align-items: stretch; }
       .rejilla-carta { grid-template-columns: 1fr; }
-      .rejilla-galeria { gap: 12px; }
-      .foto-galeria, .foto-galeria img { min-height: 165px; }
-      .foto-galeria figcaption { padding: 28px 10px 10px; font-size: .88rem; }
-      .formulario, .tarjeta-contacto, .tarjeta-carta, .tarjeta { padding: 22px; }
+      .tarjeta-carta, .tarjeta { padding: 22px; }
       .pie-interior { align-items: flex-start; flex-direction: column; }
       .aviso { text-align: left; }
     }
@@ -383,10 +365,7 @@
         <a href="#carta">Carta</a>
         <a href="#opiniones">Opiniones</a>
         <a href="#como-llegar">Cómo llegar</a>
-        <a href="#contacto">Contacto</a>
       </nav>
-
-      <a class="boton llamar-movil" href="tel:[TELÉFONO]">Llamar</a>
     </div>
   </header>
 
@@ -530,52 +509,17 @@
           <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Paseo%20de%20la%20Rosa%2056%2C%2045006%20Toledo" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
         </div>
 
-        <div class="mapa-decorativo" aria-label="Ubicación de la taberna en Toledo">
-          <div>
-            <span aria-hidden="true">📍</span>
-            <p>Junto a la estación de tren<br>Toledo</p>
+        <div class="mapa-decorativo" aria-label="Espacio visual de ubicación">
+          <div class="mapa-contenido">
+            <span class="mapa-linea"></span>
+            <p>Taberna La Contraria</p>
+            <small>Junto a la estación de tren · Toledo</small>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="seccion seccion-fondo" id="contacto" aria-labelledby="titulo-contacto">
-      <div class="contenedor">
-        <div class="encabezado-seccion">
-          <h2 id="titulo-contacto">Contacto</h2>
-          <p>¿Tienes una consulta? Escríbenos o ponte en contacto directamente.</p>
-        </div>
-
-        <div class="contacto-grid">
-          <form class="formulario" id="formulario-contacto">
-            <label for="nombre">Nombre</label>
-            <input id="nombre" name="nombre" type="text" autocomplete="name" required>
-
-            <label for="telefono">Teléfono</label>
-            <input id="telefono" name="telefono" type="tel" autocomplete="tel">
-
-            <label for="mensaje">Mensaje</label>
-            <textarea id="mensaje" name="mensaje" required></textarea>
-
-            <button class="boton" type="submit">Enviar consulta</button>
-            <p class="mensaje-formulario" id="mensaje-formulario" role="status">
-              Consulta preparada. Cuando se configure el teléfono, podrás enviarla por WhatsApp.
-            </p>
-          </form>
-
-          <aside class="tarjeta-contacto">
-            <h3>También puedes llamarnos</h3>
-            <p>Estaremos encantados de atenderte.</p>
-
-            <div class="botones-contacto">
-              <a class="boton" href="tel:[TELÉFONO]">Llamar</a>
-              <a class="boton" href="https://wa.me/[TELÉFONO]" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-  </main>
+    </main>
 
   <footer class="pie">
     <div class="contenedor pie-interior">
@@ -587,14 +531,5 @@
       <p class="aviso">Propuesta de diseño de ejemplo, no es la web oficial de Taberna La Contraria</p>
     </div>
   </footer>
-
-  <script>
-    // Este formulario solo muestra una confirmación visual.
-    // Para enviar mensajes de verdad hay que conectarlo a WhatsApp o a un servicio de formularios.
-    document.getElementById("formulario-contacto").addEventListener("submit", function (evento) {
-      evento.preventDefault();
-      document.getElementById("mensaje-formulario").classList.add("visible");
-    });
-  </script>
 </body>
 </html>
