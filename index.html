@@ -4,15 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#A8452E">
+  <meta name="description" content="Taberna La Contraria en Santa Bárbara, Toledo. Tapas caseras, raciones y cocina tradicional.">
   <title>Taberna La Contraria | Tapas caseras en Toledo</title>
 
-  <link
-    rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍺%3C/text%3E%3C/svg%3E"
-  >
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍺%3C/text%3E%3C/svg%3E">
 
   <style>
-    /* Estilos generales y paleta de colores */
     :root {
       --rojo: #A8452E;
       --rojo-oscuro: #873722;
@@ -20,14 +17,12 @@
       --beige: #EFE6D8;
       --blanco: #FAF6EF;
       --texto-suave: #6C625A;
-      --sombra: 0 10px 28px rgba(43, 38, 35, 0.09);
+      --sombra: 0 10px 28px rgba(43, 38, 35, .09);
       --radio: 16px;
       --ancho: 1120px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
@@ -42,42 +37,22 @@
       line-height: 1.6;
     }
 
-    h1,
-    h2,
-    h3 {
+    h1, h2, h3 {
       font-family: Georgia, "Times New Roman", serif;
       line-height: 1.2;
     }
 
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    button,
-    input,
-    textarea {
-      font: inherit;
-    }
+    h1, h2, h3, p { margin-top: 0; }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
 
     .contenedor {
       width: min(100% - 36px, var(--ancho));
       margin-inline: auto;
     }
 
-    .seccion {
-      padding: 76px 0;
-    }
-
-    .seccion-fondo {
-      background: var(--beige);
-    }
+    .seccion { padding: 76px 0; }
+    .seccion-fondo { background: var(--beige); }
 
     .encabezado-seccion {
       max-width: 680px;
@@ -96,13 +71,13 @@
       color: var(--texto-suave);
     }
 
-    /* Barra superior fija */
+    /* Navegación */
     .barra {
       position: sticky;
-      z-index: 10;
+      z-index: 20;
       top: 0;
       background: var(--blanco);
-      box-shadow: 0 3px 14px rgba(43, 38, 35, 0.08);
+      box-shadow: 0 3px 14px rgba(43, 38, 35, .08);
     }
 
     .barra-interior {
@@ -128,14 +103,12 @@
     }
 
     .navegacion a {
-      font-size: 0.94rem;
+      font-size: .94rem;
       font-weight: bold;
       text-decoration: none;
     }
 
-    .navegacion a:hover {
-      color: var(--rojo);
-    }
+    .navegacion a:hover { color: var(--rojo); }
 
     .boton {
       display: inline-flex;
@@ -158,30 +131,29 @@
     .boton:hover {
       transform: translateY(-2px);
       background: var(--rojo-oscuro);
-      box-shadow: 0 7px 16px rgba(43, 38, 35, 0.18);
+      box-shadow: 0 7px 16px rgba(43, 38, 35, .18);
     }
 
     .boton-secundario {
-      border: 2px solid rgba(255, 255, 255, 0.8);
+      border: 2px solid rgba(255, 255, 255, .8);
       background: transparent;
     }
 
-    .boton-secundario:hover {
-      background: rgba(255, 255, 255, 0.14);
-    }
+    .boton-secundario:hover { background: rgba(255, 255, 255, .14); }
+    .llamar-movil { display: none; }
 
-    .llamar-movil {
-      display: none;
-    }
-
-    /* Sección de portada */
+    /* Portada con fotografía */
     .portada {
       position: relative;
+      display: grid;
+      min-height: 570px;
       overflow: hidden;
+      align-items: center;
       padding: 100px 0 94px;
       background:
-        radial-gradient(ellipse at 85% 15%, rgba(239, 230, 216, 0.18), transparent 38%),
-        linear-gradient(135deg, #873722, var(--rojo) 58%, #713321);
+        linear-gradient(90deg, rgba(42, 25, 19, .82), rgba(75, 35, 24, .58)),
+        url("https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191139.jpg") center 52% / cover no-repeat,
+        var(--rojo-oscuro);
       color: #fff;
       text-align: center;
     }
@@ -197,15 +169,17 @@
       display: inline-block;
       margin-bottom: 18px;
       padding: 6px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, .55);
       border-radius: 999px;
       color: #fff4e8;
-      font-size: 0.9rem;
+      font-size: .9rem;
+      background: rgba(43, 38, 35, .2);
     }
 
     .portada h1 {
       margin-bottom: 18px;
       font-size: clamp(2.6rem, 8vw, 5rem);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, .28);
     }
 
     .portada-frase {
@@ -225,24 +199,20 @@
     .portada-direccion {
       margin: 24px 0 0;
       color: #fff4e8;
-      font-size: 0.95rem;
+      font-size: .95rem;
     }
 
-    /* Tarjetas de motivos y carta */
-    .rejilla-motivos,
-    .rejilla-carta,
-    .rejilla-opiniones {
+    /* Tarjetas */
+    .rejilla-motivos, .rejilla-carta, .rejilla-opiniones {
       display: grid;
       gap: 20px;
     }
 
-    .rejilla-motivos {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    .rejilla-motivos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     .tarjeta {
       padding: 25px;
-      border: 1px solid rgba(43, 38, 35, 0.06);
+      border: 1px solid rgba(43, 38, 35, .06);
       border-radius: var(--radio);
       background: var(--blanco);
       box-shadow: var(--sombra);
@@ -254,91 +224,65 @@
       font-size: 1.35rem;
     }
 
-    .tarjeta p:last-child,
-    .tarjeta ul:last-child {
-      margin-bottom: 0;
-    }
-
-    .emoji {
-      display: block;
-      margin-bottom: 14px;
-      font-size: 2rem;
-    }
-
-    .rejilla-carta {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .tarjeta-carta {
-      padding: 26px;
-    }
-
-    .tarjeta-carta ul {
-      padding-left: 20px;
-    }
-
-    .tarjeta-carta li {
-      margin: 7px 0;
-    }
+    .tarjeta p:last-child, .tarjeta ul:last-child { margin-bottom: 0; }
+    .emoji { display: block; margin-bottom: 14px; font-size: 2rem; }
+    .rejilla-carta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tarjeta-carta { padding: 26px; }
+    .tarjeta-carta ul { padding-left: 20px; }
+    .tarjeta-carta li { margin: 7px 0; }
 
     .consulta-barra {
       margin-top: 18px;
       color: var(--texto-suave);
-      font-size: 0.92rem;
+      font-size: .92rem;
       font-style: italic;
     }
 
-    /* Marcadores de la galería */
+    /* Galería fotográfica */
     .rejilla-galeria {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
 
-    .marcador-foto {
-      display: grid;
-      min-height: 180px;
-      place-items: center;
-      padding: 20px;
+    .foto-galeria {
+      position: relative;
+      overflow: hidden;
+      min-height: 230px;
+      margin: 0;
       border-radius: var(--radio);
-      color: #fff;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.2rem;
-      text-align: center;
+      background: #d7c7b5;
       box-shadow: var(--sombra);
     }
 
-    .foto-1 { background: #A8452E; }
-    .foto-2 { background: #2B2623; }
-    .foto-3 { background: #B88B62; }
-    .foto-4 { background: #75533F; }
-    .foto-5 { background: #C66A4B; }
-    .foto-6 { background: #8A745D; }
-
-    /* Opiniones de clientes */
-    .rejilla-opiniones {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .foto-galeria img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 230px;
+      object-fit: cover;
+      transition: transform .35s ease;
     }
 
-    .estrellas {
-      margin-bottom: 14px;
-      color: #C78320;
-      letter-spacing: 3px;
-      font-size: 1.2rem;
+    .foto-galeria:hover img { transform: scale(1.045); }
+
+    .foto-galeria figcaption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 34px 14px 13px;
+      background: linear-gradient(transparent, rgba(25, 18, 15, .78));
+      color: #fff;
+      font-weight: bold;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
     }
 
-    .firma {
-      margin-top: 18px;
-      color: var(--texto-suave);
-      font-size: 0.9rem;
-    }
-
-    .nota-opiniones {
-      margin: 22px 0 0;
-      color: var(--texto-suave);
-      font-size: 0.88rem;
-      text-align: center;
-    }
+    /* Opiniones */
+    .rejilla-opiniones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .estrellas { margin-bottom: 14px; color: #C78320; letter-spacing: 3px; font-size: 1.2rem; }
+    .firma { margin-top: 18px; color: var(--texto-suave); font-size: .9rem; }
+    .nota-opiniones { margin: 22px 0 0; color: var(--texto-suave); font-size: .88rem; text-align: center; }
 
     /* Cómo llegar */
     .llegar-grid {
@@ -354,9 +298,7 @@
       font-size: clamp(2rem, 5vw, 2.8rem);
     }
 
-    .llegar-texto p {
-      margin-bottom: 12px;
-    }
+    .llegar-texto p { margin-bottom: 12px; }
 
     .mapa-decorativo {
       display: grid;
@@ -365,47 +307,34 @@
       padding: 24px;
       border-radius: var(--radio);
       background:
-        linear-gradient(135deg, rgba(43, 38, 35, 0.7), rgba(168, 69, 46, 0.72)),
+        linear-gradient(135deg, rgba(43, 38, 35, .7), rgba(168, 69, 46, .72)),
         var(--beige);
       color: #fff;
       text-align: center;
       box-shadow: var(--sombra);
     }
 
-    .mapa-decorativo span {
-      font-size: 2.6rem;
-    }
+    .mapa-decorativo span { font-size: 2.6rem; }
+    .mapa-decorativo p { margin: 8px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; }
 
-    .mapa-decorativo p {
-      margin: 8px 0 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.25rem;
-    }
-
-    /* Formulario de contacto */
+    /* Contacto */
     .contacto-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.2fr .8fr;
       gap: 28px;
       align-items: start;
     }
 
-    .formulario,
-    .tarjeta-contacto {
+    .formulario, .tarjeta-contacto {
       padding: 28px;
       border-radius: var(--radio);
       background: var(--blanco);
       box-shadow: var(--sombra);
     }
 
-    .formulario label {
-      display: block;
-      margin: 0 0 7px;
-      font-weight: bold;
-    }
+    .formulario label { display: block; margin: 0 0 7px; font-weight: bold; }
 
-    .formulario input,
-    .formulario textarea {
+    .formulario input, .formulario textarea {
       width: 100%;
       margin-bottom: 17px;
       padding: 12px 14px;
@@ -415,16 +344,12 @@
       color: var(--hierro);
     }
 
-    .formulario input:focus,
-    .formulario textarea:focus {
-      outline: 3px solid rgba(168, 69, 46, 0.2);
+    .formulario input:focus, .formulario textarea:focus {
+      outline: 3px solid rgba(168, 69, 46, .2);
       border-color: var(--rojo);
     }
 
-    .formulario textarea {
-      min-height: 130px;
-      resize: vertical;
-    }
+    .formulario textarea { min-height: 130px; resize: vertical; }
 
     .mensaje-formulario {
       display: none;
@@ -433,27 +358,12 @@
       font-weight: bold;
     }
 
-    .mensaje-formulario.visible {
-      display: block;
-    }
+    .mensaje-formulario.visible { display: block; }
+    .botones-contacto { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .tarjeta-contacto h3 { color: var(--rojo); }
 
-    .botones-contacto {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .tarjeta-contacto h3 {
-      color: var(--rojo);
-    }
-
-    /* Pie de página */
-    .pie {
-      padding: 34px 0;
-      background: var(--hierro);
-      color: #fff;
-    }
+    /* Pie */
+    .pie { padding: 34px 0; background: var(--hierro); color: #fff; }
 
     .pie-interior {
       display: flex;
@@ -470,131 +380,51 @@
       font-weight: bold;
     }
 
-    .pie p {
-      margin-bottom: 0;
-      color: #e5ddd3;
-    }
+    .pie p { margin-bottom: 0; color: #e5ddd3; }
+    .aviso { max-width: 460px; font-size: .87rem; text-align: right; }
 
-    .aviso {
-      max-width: 460px;
-      font-size: 0.87rem;
-      text-align: right;
-    }
-
-    /* Adaptaciones para móvil y tablet */
     @media (max-width: 760px) {
-      .seccion {
-        padding: 60px 0;
-      }
-
-      .navegacion {
-        gap: 14px;
-      }
-
-      .navegacion a {
-        font-size: 0.86rem;
-      }
-
-      .rejilla-motivos,
-      .rejilla-opiniones {
-        grid-template-columns: 1fr;
-      }
-
-      .rejilla-galeria {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .llegar-grid,
-      .contacto-grid {
-        grid-template-columns: 1fr;
-      }
+      .seccion { padding: 60px 0; }
+      .navegacion { gap: 14px; }
+      .navegacion a { font-size: .86rem; }
+      .rejilla-motivos, .rejilla-opiniones { grid-template-columns: 1fr; }
+      .rejilla-galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .llegar-grid, .contacto-grid { grid-template-columns: 1fr; }
+      .portada { min-height: 500px; }
     }
 
     @media (max-width: 560px) {
-      .contenedor {
-        width: min(100% - 28px, var(--ancho));
-      }
-
-      .barra-interior {
-        min-height: 66px;
-      }
-
-      .marca {
-        font-size: 1.05rem;
-      }
-
-      .navegacion {
-        display: none;
-      }
-
-      .llamar-movil {
-        display: inline-flex;
-        min-height: 40px;
-        padding: 8px 16px;
-      }
-
-      .portada {
-        padding: 78px 0 72px;
-      }
-
-      .portada-botones {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .rejilla-carta {
-        grid-columns: 1fr;
-      }
-
-      .rejilla-galeria {
-        gap: 12px;
-      }
-
-      .marcador-foto {
-        min-height: 140px;
-        padding: 14px;
-        font-size: 1rem;
-      }
-
-      .formulario,
-      .tarjeta-contacto,
-      .tarjeta-carta,
-      .tarjeta {
-        padding: 22px;
-      }
-
-      .pie-interior {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .aviso {
-        text-align: left;
-      }
+      .contenedor { width: min(100% - 28px, var(--ancho)); }
+      .barra-interior { min-height: 66px; }
+      .marca { font-size: 1.05rem; }
+      .navegacion { display: none; }
+      .llamar-movil { display: inline-flex; min-height: 40px; padding: 8px 16px; }
+      .portada { min-height: 480px; padding: 78px 0 72px; }
+      .portada-botones { flex-direction: column; align-items: stretch; }
+      .rejilla-carta { grid-template-columns: 1fr; }
+      .rejilla-galeria { gap: 12px; }
+      .foto-galeria, .foto-galeria img { min-height: 165px; }
+      .foto-galeria figcaption { padding: 28px 10px 10px; font-size: .88rem; }
+      .formulario, .tarjeta-contacto, .tarjeta-carta, .tarjeta { padding: 22px; }
+      .pie-interior { align-items: flex-start; flex-direction: column; }
+      .aviso { text-align: left; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-      }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
 
 <body>
-  <!-- Barra superior fija -->
   <header class="barra">
     <div class="contenedor barra-interior">
       <a class="marca" href="#inicio">Taberna La Contraria</a>
 
       <nav class="navegacion" aria-label="Navegación principal">
         <a href="#carta">Carta</a>
+        <a href="#galeria">Galería</a>
         <a href="#opiniones">Opiniones</a>
         <a href="#como-llegar">Cómo llegar</a>
         <a href="#contacto">Contacto</a>
@@ -605,7 +435,6 @@
   </header>
 
   <main>
-    <!-- Portada principal -->
     <section class="portada" id="inicio">
       <div class="contenedor portada-contenido">
         <span class="portada-etiqueta">Taberna de barrio · Santa Bárbara</span>
@@ -614,19 +443,13 @@
 
         <div class="portada-botones">
           <a class="boton" href="tel:[TELÉFONO]">☎ Llamar</a>
-          <a
-            class="boton boton-secundario"
-            href="https://wa.me/[TELÉFONO]"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Escribir por WhatsApp</a>
+          <a class="boton boton-secundario" href="https://wa.me/[TELÉFONO]" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
         </div>
 
         <p class="portada-direccion">Paseo de la Rosa 56, Toledo</p>
       </div>
     </section>
 
-    <!-- Por qué te va a gustar -->
     <section class="seccion" aria-labelledby="titulo-motivos">
       <div class="contenedor">
         <div class="encabezado-seccion">
@@ -656,7 +479,6 @@
       </div>
     </section>
 
-    <!-- Nuestra carta -->
     <section class="seccion seccion-fondo" id="carta" aria-labelledby="titulo-carta">
       <div class="contenedor">
         <div class="encabezado-seccion">
@@ -710,26 +532,67 @@
       </div>
     </section>
 
-    <!-- Galería de marcadores -->
-    <section class="seccion" aria-labelledby="titulo-galeria">
+    <section class="seccion" id="galeria" aria-labelledby="titulo-galeria">
       <div class="contenedor">
         <div class="encabezado-seccion">
           <h2 id="titulo-galeria">Un vistazo al local</h2>
-          <p>Un adelanto del ambiente y de algunas de nuestras especialidades.</p>
+          <p>Descubre algunas imágenes de la taberna y de sus especialidades.</p>
         </div>
 
         <div class="rejilla-galeria">
-          <div class="marcador-foto foto-1">Foto de la fachada</div>
-          <div class="marcador-foto foto-2">Foto de la barra</div>
-          <div class="marcador-foto foto-3">Foto de la tortilla</div>
-          <div class="marcador-foto foto-4">Foto de las carcamusas</div>
-          <div class="marcador-foto foto-5">Foto de una tapa</div>
-          <div class="marcador-foto foto-6">Foto del comedor</div>
+          <figure class="foto-galeria">
+            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191139.jpg" alt="Fotografía de Taberna La Contraria" loading="lazy">
+            <figcaption>La taberna</figcaption>
+          </figure>
+
+          <figure class="foto-galeria">
+            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191226.jpg" alt="Imagen del local" loading="lazy">
+            <figcaption>Nuestro ambiente</figcaption>
+          </figure>
+
+          <figure class="foto-galeria">
+            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191246.jpg" alt="Fotografía de la taberna" loading="lazy">
+            <figcaption>Un rincón de la casa</figcaption>
+          </figure>
+
+          <figure class="foto-galeria">
+            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191300.jpg" alt="Imagen de Taberna La Contraria" loading="lazy">
+            <figcaption>Detalles del local</figcaption>
+          </figure>
+
+          <figure class="foto-galeria">
+            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191335.jpg" alt="Fotografía de la taberna" loading="lazy">
+            <figcaption>La Contraria</figcaption>
+          </figure>
+
+          <figure class="foto-galeria">
+            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/831def26fe1753df08b162305c1e089d2350c9f6/IMG_20261129_191400.jpg" alt="Imagen del establecimiento" loading="lazy">
+            <figcaption>Ven a visitarnos</figcaption>
+          </figure>
+
+          <figure class="foto-galeria">
+            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/305ed6e9eef376a59491eb6fe7215057efe9afce/5d087f0b-9749-4b47-8006-e1cc1d56dac6.jpeg" alt="Fotografía de una especialidad de la casa" loading="lazy">
+            <figcaption>Especialidades de la casa</figcaption>
+          </figure>
+
+          <figure class="foto-galeria">
+            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/305ed6e9eef376a59491eb6fe7215057efe9afce/sartencilla-de-gulas.jpg" alt="Sartencilla de gulas" loading="lazy">
+            <figcaption>Sartencilla de gulas</figcaption>
+          </figure>
+
+          <figure class="foto-galeria">
+            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/305ed6e9eef376a59491eb6fe7215057efe9afce/so-good.jpg" alt="Fotografía de comida de la taberna" loading="lazy">
+            <figcaption>Platos para disfrutar</figcaption>
+          </figure>
+
+          <figure class="foto-galeria">
+            <img src="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/305ed6e9eef376a59491eb6fe7215057efe9afce/unnamed.webp" alt="Otra imagen de la taberna" loading="lazy">
+            <figcaption>Nuestras tapas</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Opiniones de clientes -->
     <section class="seccion seccion-fondo" id="opiniones" aria-labelledby="titulo-opiniones">
       <div class="contenedor">
         <div class="encabezado-seccion">
@@ -761,7 +624,6 @@
       </div>
     </section>
 
-    <!-- Cómo llegar -->
     <section class="seccion" id="como-llegar" aria-labelledby="titulo-llegar">
       <div class="contenedor llegar-grid">
         <div class="llegar-texto">
@@ -771,12 +633,7 @@
           <p>A pocos minutos de la estación de tren de Toledo.</p>
           <p><strong>Horario:</strong> [HORARIO A CONFIRMAR]</p>
 
-          <a
-            class="boton"
-            href="https://www.google.com/maps/search/?api=1&amp;query=Paseo%20de%20la%20Rosa%2056%2C%2045006%20Toledo"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Abrir en Google Maps</a>
+          <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Paseo%20de%20la%20Rosa%2056%2C%2045006%20Toledo" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
         </div>
 
         <div class="mapa-decorativo" aria-label="Ubicación de la taberna en Toledo">
@@ -788,7 +645,6 @@
       </div>
     </section>
 
-    <!-- Formulario de contacto -->
     <section class="seccion seccion-fondo" id="contacto" aria-labelledby="titulo-contacto">
       <div class="contenedor">
         <div class="encabezado-seccion">
@@ -799,32 +655,17 @@
         <div class="contacto-grid">
           <form class="formulario" id="formulario-contacto">
             <label for="nombre">Nombre</label>
-            <input
-              id="nombre"
-              name="nombre"
-              type="text"
-              autocomplete="name"
-              required
-            >
+            <input id="nombre" name="nombre" type="text" autocomplete="name" required>
 
             <label for="telefono">Teléfono</label>
-            <input
-              id="telefono"
-              name="telefono"
-              type="tel"
-              autocomplete="tel"
-            >
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel">
 
             <label for="mensaje">Mensaje</label>
-            <textarea
-              id="mensaje"
-              name="mensaje"
-              required
-            ></textarea>
+            <textarea id="mensaje" name="mensaje" required></textarea>
 
             <button class="boton" type="submit">Enviar consulta</button>
             <p class="mensaje-formulario" id="mensaje-formulario" role="status">
-              Consulta preparada. Cuando esté configurado el teléfono, podrás enviarla por WhatsApp.
+              Consulta preparada. Cuando se configure el teléfono, podrás enviarla por WhatsApp.
             </p>
           </form>
 
@@ -834,12 +675,7 @@
 
             <div class="botones-contacto">
               <a class="boton" href="tel:[TELÉFONO]">☎ Llamar</a>
-              <a
-                class="boton"
-                href="https://wa.me/[TELÉFONO]"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Escribir por WhatsApp</a>
+              <a class="boton" href="https://wa.me/[TELÉFONO]" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
             </div>
           </aside>
         </div>
@@ -847,7 +683,6 @@
     </section>
   </main>
 
-  <!-- Pie de página -->
   <footer class="pie">
     <div class="contenedor pie-interior">
       <div>
@@ -855,23 +690,17 @@
         <p>Paseo de la Rosa 56, 45006 Toledo</p>
       </div>
 
-      <p class="aviso">
-        Propuesta de diseño de ejemplo, no es la web oficial de Taberna La Contraria
-      </p>
+      <p class="aviso">Propuesta de diseño de ejemplo, no es la web oficial de Taberna La Contraria</p>
     </div>
   </footer>
 
   <script>
-    // Evita un 404 porque no hay un servidor o URL de formulario configurado.
-    // Los campos siguen conservando los marcadores [TELÉFONO] y [URL_DEL_FORMULARIO].
-    document
-      .getElementById("formulario-contacto")
-      .addEventListener("submit", function (evento) {
-        evento.preventDefault();
-        document
-          .getElementById("mensaje-formulario")
-          .classList.add("visible");
-      });
+    // Este formulario solo muestra una confirmación visual.
+    // Para enviar mensajes de verdad hay que conectarlo a WhatsApp o a un servicio de formularios.
+    document.getElementById("formulario-contacto").addEventListener("submit", function (evento) {
+      evento.preventDefault();
+      document.getElementById("mensaje-formulario").classList.add("visible");
+    });
   </script>
 </body>
 </html>
