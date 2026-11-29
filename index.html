@@ -5,12 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#A8452E">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="La Contraria">
-  <meta name="application-name" content="Taberna La Contraria">
   <meta name="description" content="Taberna La Contraria en Santa Bárbara, Toledo. Tapas caseras, raciones y cocina tradicional.">
   <title>Taberna La Contraria | Tapas caseras en Toledo</title>
 
@@ -146,17 +140,6 @@
     }
 
     .boton-secundario:hover { background: rgba(255, 255, 255, .14); }
-    .llamar-movil { display: none; }
-
-    .boton-instalar {
-      display: none;
-      min-height: 40px;
-      padding: 8px 15px;
-      font-size: .88rem;
-    }
-
-    .boton-instalar[hidden] { display: none !important; }
-    .boton-instalar:not([hidden]) { display: inline-flex; }
 
     .portada {
       position: relative;
@@ -221,7 +204,9 @@
       gap: 20px;
     }
 
-    .rejilla-motivos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .rejilla-motivos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 
     .tarjeta {
       padding: 25px;
@@ -237,8 +222,13 @@
       font-size: 1.35rem;
     }
 
-    .tarjeta p:last-child, .tarjeta ul:last-child { margin-bottom: 0; }
-    .rejilla-carta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tarjeta p:last-child,
+    .tarjeta ul:last-child { margin-bottom: 0; }
+
+    .rejilla-carta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .tarjeta-carta { padding: 26px; }
     .tarjeta-carta ul { padding-left: 20px; }
     .tarjeta-carta li { margin: 7px 0; }
@@ -250,10 +240,29 @@
       font-style: italic;
     }
 
-    .rejilla-opiniones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .estrellas { margin-bottom: 14px; color: #C78320; letter-spacing: 3px; font-size: 1.2rem; }
-    .firma { margin-top: 18px; color: var(--texto-suave); font-size: .9rem; }
-    .nota-opiniones { margin: 22px 0 0; color: var(--texto-suave); font-size: .88rem; text-align: center; }
+    .rejilla-opiniones {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .estrellas {
+      margin-bottom: 14px;
+      color: #C78320;
+      letter-spacing: 3px;
+      font-size: 1.2rem;
+    }
+
+    .firma {
+      margin-top: 18px;
+      color: var(--texto-suave);
+      font-size: .9rem;
+    }
+
+    .nota-opiniones {
+      margin: 22px 0 0;
+      color: var(--texto-suave);
+      font-size: .88rem;
+      text-align: center;
+    }
 
     .llegar-grid {
       display: grid;
@@ -297,10 +306,22 @@
       content: "";
     }
 
-    .mapa-decorativo::before { top: -105px; left: -65px; }
-    .mapa-decorativo::after { right: -95px; bottom: -120px; width: 260px; height: 260px; }
+    .mapa-decorativo::before {
+      top: -105px;
+      left: -65px;
+    }
 
-    .mapa-contenido { position: relative; z-index: 1; }
+    .mapa-decorativo::after {
+      right: -95px;
+      bottom: -120px;
+      width: 260px;
+      height: 260px;
+    }
+
+    .mapa-contenido {
+      position: relative;
+      z-index: 1;
+    }
 
     .mapa-linea {
       display: block;
@@ -318,9 +339,16 @@
       font-weight: bold;
     }
 
-    .mapa-contenido small { color: #fff1e5; font-size: .98rem; }
+    .mapa-contenido small {
+      color: #fff1e5;
+      font-size: .98rem;
+    }
 
-    .pie { padding: 34px 0; background: var(--hierro); color: #fff; }
+    .pie {
+      padding: 34px 0;
+      background: var(--hierro);
+      color: #fff;
+    }
 
     .pie-interior {
       display: flex;
@@ -337,34 +365,67 @@
       font-weight: bold;
     }
 
-    .pie p { margin-bottom: 0; color: #e5ddd3; }
-    .aviso { max-width: 460px; font-size: .87rem; text-align: right; }
+    .pie p {
+      margin-bottom: 0;
+      color: #e5ddd3;
+    }
+
+    .aviso {
+      max-width: 460px;
+      font-size: .87rem;
+      text-align: right;
+    }
 
     @media (max-width: 760px) {
       .seccion { padding: 60px 0; }
       .navegacion { gap: 14px; }
       .navegacion a { font-size: .86rem; }
-      .rejilla-motivos, .rejilla-opiniones { grid-template-columns: 1fr; }
+
+      .rejilla-motivos,
+      .rejilla-opiniones { grid-template-columns: 1fr; }
+
       .llegar-grid { grid-template-columns: 1fr; }
       .portada { min-height: 500px; }
     }
 
     @media (max-width: 560px) {
-      .contenedor { width: min(100% - 28px, var(--ancho)); }
+      .contenedor {
+        width: min(100% - 28px, var(--ancho));
+      }
+
       .barra-interior { min-height: 66px; }
       .marca { font-size: 1.05rem; }
       .navegacion { display: none; }
-      .portada { min-height: 480px; padding: 78px 0 72px; }
-      .portada-botones { flex-direction: column; align-items: stretch; }
+
+      .portada {
+        min-height: 480px;
+        padding: 78px 0 72px;
+      }
+
+      .portada-botones {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
       .rejilla-carta { grid-template-columns: 1fr; }
-      .tarjeta-carta, .tarjeta { padding: 22px; }
-      .pie-interior { align-items: flex-start; flex-direction: column; }
+
+      .tarjeta-carta,
+      .tarjeta { padding: 22px; }
+
+      .pie-interior {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       .aviso { text-align: left; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
+
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
@@ -379,10 +440,6 @@
         <a href="#opiniones">Opiniones</a>
         <a href="#como-llegar">Cómo llegar</a>
       </nav>
-
-      <button class="boton boton-instalar" id="instalar-app" type="button" hidden>
-        Instalar aplicación
-      </button>
     </div>
   </header>
 
@@ -390,15 +447,27 @@
     <section class="portada" id="inicio">
       <div class="contenedor portada-contenido">
         <span class="portada-etiqueta">Taberna de barrio · Santa Bárbara</span>
+
         <h1>Taberna La Contraria</h1>
-        <p class="portada-frase">Tapas caseras de toda la vida, junto a la estación</p>
+
+        <p class="portada-frase">
+          Tapas caseras de toda la vida, junto a la estación
+        </p>
 
         <div class="portada-botones">
           <a class="boton" href="tel:[TELÉFONO]">Llamar</a>
-          <a class="boton boton-secundario" href="https://wa.me/[TELÉFONO]" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+
+          <a class="boton boton-secundario"
+             href="https://wa.me/[TELÉFONO]"
+             target="_blank"
+             rel="noopener noreferrer">
+            Escribir por WhatsApp
+          </a>
         </div>
 
-        <p class="portada-direccion">Paseo de la Rosa 56, Toledo</p>
+        <p class="portada-direccion">
+          Paseo de la Rosa 56, Toledo
+        </p>
       </div>
     </section>
 
@@ -406,33 +475,49 @@
       <div class="contenedor">
         <div class="encabezado-seccion">
           <h2 id="titulo-motivos">Por qué te va a gustar</h2>
-          <p>Un rincón acogedor para disfrutar de buenos sabores y del ambiente de siempre.</p>
+          <p>
+            Un rincón acogedor para disfrutar de buenos sabores
+            y del ambiente de siempre.
+          </p>
         </div>
 
         <div class="rejilla-motivos">
           <article class="tarjeta">
             <h3>Cocina casera</h3>
-            <p>Cocina casera y producto de calidad, preparado con cariño.</p>
+            <p>
+              Cocina casera y producto de calidad,
+              preparado con cariño.
+            </p>
           </article>
 
           <article class="tarjeta">
             <h3>El aperitivo de siempre</h3>
-            <p>Cerveza fría y tapa con la bebida para disfrutar sin prisas.</p>
+            <p>
+              Cerveza fría y tapa con la bebida
+              para disfrutar sin prisas.
+            </p>
           </article>
 
           <article class="tarjeta tarjeta-estacion">
             <h3>Al lado de la estación</h3>
-            <p>A pocos minutos de la estación de tren de Toledo.</p>
+            <p>
+              A pocos minutos de la estación de tren de Toledo.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="seccion seccion-fondo" id="carta" aria-labelledby="titulo-carta">
+    <section class="seccion seccion-fondo"
+             id="carta"
+             aria-labelledby="titulo-carta">
       <div class="contenedor">
         <div class="encabezado-seccion">
           <h2 id="titulo-carta">Nuestra carta</h2>
-          <p>Platos para compartir, recetas de siempre y algo rico para cada momento.</p>
+          <p>
+            Platos para compartir, recetas de siempre
+            y algo rico para cada momento.
+          </p>
         </div>
 
         <div class="rejilla-carta">
@@ -474,57 +559,92 @@
 
           <article class="tarjeta tarjeta-carta">
             <h3>Bocadillos, desayunos y café</h3>
-            <p>Una parada rica para empezar el día, hacer una pausa o tomar algo a cualquier hora.</p>
+            <p>
+              Una parada rica para empezar el día,
+              hacer una pausa o tomar algo a cualquier hora.
+            </p>
             <p class="consulta-barra">Consulta en barra</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="seccion seccion-fondo" id="opiniones" aria-labelledby="titulo-opiniones">
+    <section class="seccion seccion-fondo"
+             id="opiniones"
+             aria-labelledby="titulo-opiniones">
       <div class="contenedor">
         <div class="encabezado-seccion">
           <h2 id="titulo-opiniones">Lo que dicen los clientes</h2>
-          <p>Palabras que nos animan a seguir cocinando con cariño.</p>
+          <p>
+            Palabras que nos animan a seguir cocinando con cariño.
+          </p>
         </div>
 
         <div class="rejilla-opiniones">
           <article class="tarjeta">
             <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
-            <p>“Lugar especial, con buena comida y vistas a la estación de tren. Repetiremos sin duda.”</p>
+            <p>
+              “Lugar especial, con buena comida y vistas a la
+              estación de tren. Repetiremos sin duda.”
+            </p>
             <p class="firma">Cliente de Google</p>
           </article>
 
           <article class="tarjeta">
             <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
-            <p>“Toda la comida estaba buenísima, se nota la buena calidad del producto.”</p>
+            <p>
+              “Toda la comida estaba buenísima,
+              se nota la buena calidad del producto.”
+            </p>
             <p class="firma">Cliente de Google</p>
           </article>
 
           <article class="tarjeta">
             <div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div>
-            <p>“Comida excelente, preparada con cariño y en un entorno hospitalario y acogedor.”</p>
+            <p>
+              “Comida excelente, preparada con cariño
+              y en un entorno hospitalario y acogedor.”
+            </p>
             <p class="firma">Cliente de Google</p>
           </article>
         </div>
 
-        <p class="nota-opiniones">Opiniones reales de clientes de Google Maps</p>
+        <p class="nota-opiniones">
+          Opiniones reales de clientes de Google Maps
+        </p>
       </div>
     </section>
 
-    <section class="seccion" id="como-llegar" aria-labelledby="titulo-llegar">
+    <section class="seccion"
+             id="como-llegar"
+             aria-labelledby="titulo-llegar">
       <div class="contenedor llegar-grid">
         <div class="llegar-texto">
           <h2 id="titulo-llegar">Cómo llegar</h2>
+
           <p><strong>Taberna La Contraria</strong></p>
-          <p>Paseo de la Rosa 56, 45006 Toledo<br>Barrio de Santa Bárbara</p>
-          <p>A pocos minutos de la estación de tren de Toledo.</p>
+
+          <p>
+            Paseo de la Rosa 56, 45006 Toledo<br>
+            Barrio de Santa Bárbara
+          </p>
+
+          <p>
+            A pocos minutos de la estación de tren de Toledo.
+          </p>
+
           <p><strong>Horario:</strong> [HORARIO A CONFIRMAR]</p>
 
-          <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Paseo%20de%20la%20Rosa%2056%2C%2045006%20Toledo" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+          <a class="boton"
+             href="https://www.google.com/maps/search/?api=1&amp;query=Paseo%20de%20la%20Rosa%2056%2C%2045006%20Toledo"
+             target="_blank"
+             rel="noopener noreferrer">
+            Abrir en Google Maps
+          </a>
         </div>
 
-        <div class="mapa-decorativo" aria-label="Espacio visual de ubicación">
+        <div class="mapa-decorativo"
+             aria-label="Espacio visual de ubicación">
           <div class="mapa-contenido">
             <span class="mapa-linea"></span>
             <p>Taberna La Contraria</p>
@@ -542,42 +662,10 @@
         <p>Paseo de la Rosa 56, 45006 Toledo</p>
       </div>
 
-      <p class="aviso">Propuesta de diseño de ejemplo, no es la web oficial de Taberna La Contraria</p>
+      <p class="aviso">
+        Propuesta de diseño de ejemplo, no es la web oficial de Taberna La Contraria
+      </p>
     </div>
   </footer>
-
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch((error) => {
-          console.error("No se pudo registrar el modo instalable:", error);
-        });
-      });
-    }
-
-    let eventoInstalacion = null;
-    const botonInstalar = document.getElementById("instalar-app");
-
-    window.addEventListener("beforeinstallprompt", (evento) => {
-      evento.preventDefault();
-      eventoInstalacion = evento;
-      if (botonInstalar) botonInstalar.hidden = false;
-    });
-
-    if (botonInstalar) {
-      botonInstalar.addEventListener("click", async () => {
-        if (!eventoInstalacion) return;
-        eventoInstalacion.prompt();
-        await eventoInstalacion.userChoice;
-        eventoInstalacion = null;
-        botonInstalar.hidden = true;
-      });
-    }
-
-    window.addEventListener("appinstalled", () => {
-      if (botonInstalar) botonInstalar.hidden = true;
-      eventoInstalacion = null;
-    });
-  </script>
 </body>
 </html>
