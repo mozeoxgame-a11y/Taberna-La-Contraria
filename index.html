@@ -14,9 +14,20 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
-  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
+  <link
+    rel="icon"
+    type="image/png"
+    href="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/57e31fb60625e087703ba474260af4dfeb970a3b/file_0000000086448210aa7a2cc0aa54860f.png"
+  >
+  <link
+    rel="shortcut icon"
+    type="image/png"
+    href="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/57e31fb60625e087703ba474260af4dfeb970a3b/file_0000000086448210aa7a2cc0aa54860f.png"
+  >
+  <link
+    rel="apple-touch-icon"
+    href="https://raw.githubusercontent.com/mozeoxgame-a11y/Taberna-La-Contraria/57e31fb60625e087703ba474260af4dfeb970a3b/file_0000000086448210aa7a2cc0aa54860f.png"
+  >
 
   <title>Taberna La Contraria | Tapas caseras en Toledo</title>
 
@@ -729,18 +740,5 @@
       </p>
     </div>
   </footer>
-
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", async () => {
-        try {
-          await navigator.serviceWorker.register("./sw.js");
-          console.log("Service worker registrado correctamente.");
-        } catch (error) {
-          console.error("No se pudo registrar el service worker:", error);
-        }
-      });
-    }
-  </script>
 </body>
 </html>
